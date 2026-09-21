@@ -19,11 +19,11 @@ The browser calls TMDB directly. `VITE_TMDB_API_KEY` in `.env.local` can overrid
 - `downloads.js` imports the provider only on demand. `getSources(media, { onProgress, signal })` preserves the previous media shape (`tmdbId`, `type`, `title`, optional `season`/`episode`). The provider retains the `window.MovieIGuessDownloadProvider` compatibility name when loaded, cancels closed requests, and times out after 60 seconds.
 - `nebula.css` contains the new design tokens, components and responsive styling; `netflix-ui.css` is the compatibility entry. No old stylesheet is loaded.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Keep project `nebula` and domain `nebula.btfm.uk`. Set the Git integration build command to `npm run build`, build output to `dist`, and Node version to 24. For a direct preview deployment, run `npm run build` then `npx wrangler pages deploy dist --project-name=nebula --branch=<preview-branch>`.
+The connected Cloudflare service is the `movieguess` Worker at `movies.btfm.uk`. Its Git integration should run `npm run build` and then the existing `npx wrangler deploy` command. Non-production branches use `npx wrangler versions upload` to produce preview versions without promoting them. For a direct deployment, run `npm run build` and then `npx wrangler deploy`.
 
-Only `dist` may be deployed. `public/_headers`, `public/_redirects`, the favicon and 404 page are copied to it. The old root deployment files are retained for legacy reference; they are not deployment inputs. HTML revalidates; hashed assets have immutable caching. The repository's unrelated pages, source, tests, environment files, and dependencies are excluded.
+Only the Vite output in `dist` is uploaded as Worker static assets. `public/_headers`, `public/_redirects`, the favicon and 404 page are copied to it. The old root deployment files are retained for legacy reference; they are not deployment inputs. HTML revalidates; hashed assets have immutable caching. The repository's unrelated pages, source, tests, environment files, and dependencies are excluded.
 
 Verify the preview before promoting production. Record the current production deployment ID in the Cloudflare dashboard before release; roll back to it there if necessary. No production deployment is performed by the local build. Existing localStorage remains available only on the same origin; a preview, a new domain, or a different browser has a separate library.
 
