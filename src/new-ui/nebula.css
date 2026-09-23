@@ -941,8 +941,15 @@ footer .footer-note {
   font-size:clamp(26px,3vw,44px);
   margin-top:10px
 }
-.watch-heading label {
+.watch-server-controls label {
   min-width:220px
+}
+.watch-server-controls {
+  margin:20px 0 30px
+}
+.watch-server-controls label {
+  display:block;
+  max-width:360px
 }
 .player-container {
   aspect-ratio:16/9;
@@ -958,7 +965,7 @@ footer .footer-note {
   height:100%;
   border:0
 }
-.watch-page>.muted {
+.watch-server-controls .muted {
   margin:20px 0 30px;
   font-size:12px
 }
@@ -1095,7 +1102,7 @@ footer .footer-note {
     flex-direction:column;
     align-items:start
   }
-  .watch-heading label {
+  .watch-server-controls label {
     width:100%
   }
   .cast {

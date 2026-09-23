@@ -1,7 +1,7 @@
 import { details } from './api.js';
 import { allowed } from './catalogue.js';
 import { WATCH_SERVERS, getWatchUrl } from './providers.js';
-import { selectedServer, selectServer, saveProgress } from './storage.js';
+import { selectServer, saveProgress } from './storage.js';
 import { escapeHTML as e, title } from './ui.js';
 import { titleRoute, watchRoute } from './router.js';
 import { episodePicker } from './episodes.js';
@@ -12,8 +12,8 @@ export async function mountPlayer(container, route, profile, scope) {
   document.title = `Watch ${title(item)} · Nebula`;
   if (!allowed(item, profile.kids)) { container.innerHTML = '<div class="empty"><h1>This title is unavailable for this profile.</h1><a class="button" href="#/home">Back home</a></div>'; return; }
   let season = route.season, episode = route.episode;
-  let server = WATCH_SERVERS.find(s => s.id === selectedServer()) || WATCH_SERVERS[0];
-  container.innerHTML = `<div class="watch-page"><a class="back-link" href="${titleRoute(item)}">← Back to ${e(title(item))}</a><div class="watch-heading"><div><p class="eyebrow">NOW IN YOUR ORBIT</p><h1>${e(title(item))}</h1></div><label>Playback server<select data-server>${WATCH_SERVERS.map(s => `<option value="${s.id}" ${s.id === server.id ? 'selected' : ''}>${e(s.name)} · ${e(s.id)}</option>`).join('')}</select></label></div><div class="player-container" data-player><p>Preparing the player…</p></div><p class="muted">If this player is unavailable, choose another server above.</p><div data-episodes></div></div>`;
+  let server = WATCH_SERVERS.find(s => s.id === 'vidfast') || WATCH_SERVERS[0];
+  container.innerHTML = `<div class="watch-page"><a class="back-link" href="${titleRoute(item)}">← Back to ${e(title(item))}</a><div class="watch-heading"><div><p class="eyebrow">NOW IN YOUR ORBIT</p><h1>${e(title(item))}</h1></div></div><div class="player-container" data-player><p>Preparing the player…</p></div><div class="watch-server-controls"><label>Playback server<select data-server>${WATCH_SERVERS.map(s => `<option value="${s.id}" ${s.id === server.id ? 'selected' : ''}>${e(s.name)} · ${e(s.id === 'vidfast' ? 'Vidfast' : s.id)}</option>`).join('')}</select></label><p class="muted">Playback starts with Walter White · Vidfast. If it is unavailable, try another server.</p></div><div data-episodes></div></div>`;
   const load = () => {
     if (!scope.alive() || !episode) return;
     const playing = { ...item, watchSeason: season, watchEpisode: episode };
