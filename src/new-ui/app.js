@@ -1,4 +1,4 @@
-import { siteFooter } from './footer.js';
+import { siteFooter, supportWidget } from './footer.js';
 import './canonical-redirect.js';
 import './netflix-ui.css';
 import { getProfiles, getActiveProfileId, clearActiveProfile } from './profile-store.js';
@@ -14,7 +14,7 @@ let scope, shellProfile, currentHash = location.hash, searchTimer;
 const positions = new Map();
 history.scrollRestoration = 'manual';
 function shell(profile) {
-  app.innerHTML = `<a class="skip-link" href="#main">Skip to content</a><header class="site-header">${brand}<nav aria-label="Main navigation">${[['home', 'Discover'], ['movies', 'Movies'], ['series', 'Series'], ['list', 'My List']].map(([id, label]) => `<a href="#/${id}" data-nav="${id}">${label}</a>`).join('')}</nav><form class="site-search" role="search"><span aria-hidden="true">⌕</span><input name="q" aria-label="Search films and series" placeholder="Find your next story" autocomplete="off"><button type="submit" aria-label="Submit search">↵</button></form><div class="profile-control"><button class="avatar small" data-profile-menu aria-label="Profile menu for ${e(profile.name)}" aria-expanded="false">${e(profile.name.slice(0, 1).toUpperCase())}</button><div class="profile-menu" hidden><strong>${e(profile.name)}${profile.kids ? ' · Kids' : ''}</strong><button data-edit-profile>Edit profile</button><button data-switch-profile>Switch / manage profiles</button></div></div></header><main id="main" tabindex="-1"></main>${siteFooter}`;
+  app.innerHTML = `<a class="skip-link" href="#main">Skip to content</a><header class="site-header">${brand}<nav aria-label="Main navigation">${[['home', 'Discover'], ['movies', 'Movies'], ['series', 'Series'], ['list', 'My List']].map(([id, label]) => `<a href="#/${id}" data-nav="${id}">${label}</a>`).join('')}</nav><form class="site-search" role="search"><span aria-hidden="true">⌕</span><input name="q" aria-label="Search films and series" placeholder="Find your next story" autocomplete="off"><button type="submit" aria-label="Submit search">↵</button></form><div class="profile-control"><button class="avatar small" data-profile-menu aria-label="Profile menu for ${e(profile.name)}" aria-expanded="false">${e(profile.name.slice(0, 1).toUpperCase())}</button><div class="profile-menu" hidden><strong>${e(profile.name)}${profile.kids ? ' · Kids' : ''}</strong><button data-edit-profile>Edit profile</button><button data-switch-profile>Switch / manage profiles</button></div></div></header><main id="main" tabindex="-1"></main>${siteFooter}${supportWidget}`;
   app.querySelector('.skip-link').onclick = event => { event.preventDefault(); app.querySelector('main').focus(); };
   const form = app.querySelector('.site-search');
   const input = form.querySelector('input');
