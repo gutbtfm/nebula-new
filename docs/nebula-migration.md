@@ -21,6 +21,10 @@ The browser calls TMDB directly. `VITE_TMDB_API_KEY` in `.env.local` can overrid
 
 ## Cloudflare Workers
 
+Both `nebula.btfm.uk` and `movies.btfm.uk` serve the production Worker. The Nebula hostname uses a Worker route over its existing proxied DNS record; retain that record. The movies hostname uses a Worker custom domain.
+
+`worker/index.js` serves the ASSETS binding and emits a minimal `page_visit` log for HTML requests with country and HTTP status. Persistent logs sample 10% of requests; invocation logs and traces are disabled. View these under Workers & Pages → movieguess → Observability, filtering for `page_visit`. These are sampled page loads, not unique visitors or identified people. No IP, cookie, profile, URL, or query data is added to the custom log. Cloudflare's live debugging tail can still expose request metadata; use the saved custom logs for routine viewing.
+
 The connected Cloudflare service is the `movieguess` Worker at `movies.btfm.uk`. Its Git integration should run `npm run build` and then the existing `npx wrangler deploy` command. Non-production branches use `npx wrangler versions upload` to produce preview versions without promoting them. For a direct deployment, run `npm run build` and then `npx wrangler deploy`.
 
 Only the Vite output in `dist` is uploaded as Worker static assets. `public/_headers`, `public/_redirects`, the favicon and 404 page are copied to it. The old root deployment files are retained for legacy reference; they are not deployment inputs. HTML revalidates; hashed assets have immutable caching. The repository's unrelated pages, source, tests, environment files, and dependencies are excluded.
