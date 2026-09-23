@@ -1,0 +1,3 @@
+import { brand } from './ui.js';
+
+export const siteFooter = `<footer><div>${brand}<p>A world of stories. A space that's yours.</p></div><div><a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">Movie data by TMDB ↗</a><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><a class="coffee-link" href="https://buymeacoffee.com/skatealkaline" target="_blank" rel="noopener noreferrer" data-support><span aria-hidden="true">☕</span> Buy Me a Coffee <span aria-hidden="true">↗</span></a><p>Made for the love of a good story.</p></div><span class="footer-note">YOUR PERSONAL UNIVERSE</span></footer>`;

@@ -592,6 +592,27 @@ footer a:not(.brand) {
   font-size:11px;
   color:#aba6bc
 }
+footer a.coffee-link {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  margin-top:20px;
+  padding:10px 16px;
+  border-radius:10px;
+  background:#ffdd00;
+  color:#17140a;
+  font-size:14px;
+  font-weight:700;
+  text-decoration:none
+}
+footer a.coffee-link:hover {
+  background:#ffe84d
+}
+footer a.coffee-link:focus-visible {
+  outline:3px solid var(--text, #f5f2f8);
+  outline-offset:4px
+}
 footer>div:nth-child(2) {
   text-align:right;
   justify-self:end
