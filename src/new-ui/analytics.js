@@ -1,16 +1,15 @@
-const endpoint = '/__nebula-analytics';
+import { analyticsRoute } from './analytics-route.js';
 
-function route() {
-  const value = location.hash || '#/home';
-  return value.slice(0, 200);
-}
+const endpoint = '/__nebula-analytics';
 
 function trackPageView() {
   fetch(endpoint, {
     method: 'POST',
     keepalive: true,
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ event: 'page_view', route: route() }),
+    body: JSON.stringify({ event: 'page_view', route: analyticsRoute(location.hash || '#/home') }),
   }).catch(() => {
     // Analytics must never affect browsing.
   });
