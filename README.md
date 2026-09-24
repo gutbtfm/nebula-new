@@ -7,7 +7,7 @@
 > A fast, Netflix-style movie and series discovery interface powered by TMDB.
 
 <p align="center">
-	<a href="https://xtian69420.github.io/movieIguess/">Open MovieIGuess</a>
+	<a href="https://btfffmk.github.io/movieIguess/">Open MovieIGuess</a>
 	&nbsp;&middot;&nbsp;
 	<a href="#-what-you-can-do">Explore features</a>
 	&nbsp;&middot;&nbsp;
@@ -113,5 +113,5 @@ firebase.json              Hosting configuration
 - Use the project only with content and services you are authorized to access.
 
 <p align="center">
-	<strong><a href="https://xtian69420.github.io/movieIguess/">Start browsing</a></strong>
+	<strong><a href="https://btfffmk.github.io/movieIguess/">Start browsing</a></strong>
 </p>
