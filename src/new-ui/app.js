@@ -8,6 +8,7 @@ import { mountDiscovery } from './discovery.js';
 import { mountTitle } from './title-page.js';
 import { mountPlayer } from './player.js';
 import { brand, escapeHTML as e, errorState, toast } from './ui.js';
+import { startAnalytics } from './analytics.js';
 
 const app = document.querySelector('#app');
 let scope, shellProfile, currentHash = location.hash, searchTimer;
@@ -88,4 +89,5 @@ window.addEventListener('hashchange', render);
 window.addEventListener('popstate', () => { /* hashchange renders hash-based history entries. */ });
 window.addEventListener('nebula-storage-warning', () => toast('Browser storage is unavailable. Changes will last for this session only.'));
 window.addEventListener('storage', refresh);
+startAnalytics();
 render();

@@ -28,3 +28,7 @@ invocation_logs = false
 
 [observability.traces]
 enabled = false
+
+[[analytics_engine_datasets]]
+binding = "NEBULA_ANALYTICS"
+dataset = "nebula_page_views"
