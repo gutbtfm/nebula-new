@@ -602,10 +602,10 @@ footer a:not(.brand) {
   gap:8px;
   min-height:44px;
   padding:11px 17px;
-  border:1px solid #fff2a8;
+  border:1px solid #91a5ff;
   border-radius:999px;
-  background:#ffdd00;
-  color:#17140a;
+  background:#5f7fff;
+  color:#fff;
   font-size:14px;
   font-weight:700;
   text-decoration:none;
@@ -613,8 +613,8 @@ footer a:not(.brand) {
   transition:transform .18s ease, background .18s ease, box-shadow .18s ease
 }
 .coffee-widget:hover {
-  background:#ffe84d;
-  color:#17140a;
+  background:#7692ff;
+  color:#fff;
   transform:translateY(-3px);
   box-shadow:0 16px 38px #000b, 0 0 0 1px #0003
 }
