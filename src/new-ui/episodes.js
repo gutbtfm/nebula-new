@@ -1,5 +1,13 @@
 import { api } from './api.js';
 import { escapeHTML as e } from './ui.js';
+
+export function nextEpisodeNumber(episodes, currentEpisode) {
+  return episodes
+    .map(episode => Number(episode.episode_number))
+    .filter(episode => Number.isSafeInteger(episode) && episode > Number(currentEpisode))
+    .sort((a, b) => a - b)[0] ?? null;
+}
+
 export async function episodePicker(container, item, scope, onSelect, initialSeason = 1, initialEpisode = 1) {
   const seasons = (item.seasons || []).filter(s => s.season_number > 0 && s.episode_count > 0);
   if (!seasons.length) { container.innerHTML = '<p class="muted">Episode information is unavailable.</p>'; return; }
@@ -38,4 +46,13 @@ export async function episodePicker(container, item, scope, onSelect, initialSea
   seasonInput.onchange = () => { selectedSeason = Number(seasonInput.value); initialEpisode = 1; load(); };
   episodeInput.onchange = notify;
   await load();
+  return {
+    selectNext() {
+      const nextEpisode = nextEpisodeNumber(episodes, episodeInput.value);
+      if (nextEpisode === null) return false;
+      episodeInput.value = String(nextEpisode);
+      notify();
+      return true;
+    }
+  };
 }

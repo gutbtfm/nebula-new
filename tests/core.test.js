@@ -4,7 +4,8 @@ import { KEYS, library, toggleList, toggleFavorite, progress, saveProgress, read
 import { getProfiles, addProfile, setActiveProfile, getActiveProfileId, deleteProfile } from '../src/new-ui/profile-store.js';
 import { allowed, certification, filterCatalogue } from '../src/new-ui/catalogue.js';
 import { parseRoute, createScope } from '../src/new-ui/router.js';
-import { WATCH_SERVERS, getWatchUrl } from '../src/new-ui/providers.js';
+import { WATCH_SERVERS, createPlaybackCompletionGuard, getWatchUrl, isPlaybackEndedMessage } from '../src/new-ui/providers.js';
+import { nextEpisodeNumber } from '../src/new-ui/episodes.js';
 import { api } from '../src/new-ui/api.js';
 let data;
 beforeEach(() => {
@@ -86,6 +87,37 @@ test('all original playback adapters emit HTTPS URLs and validate IDs', () => {
   }
   assert.match(getWatchUrl({ id: 12, media_type: 'tv', watchSeason: 2, watchEpisode: 3 }, 'vidfast'), /\/tv\/12\/2\/3$/);
   assert.throws(() => getWatchUrl({ id: 'bad' }, 'vidfast'));
+});
+test('next episode selection advances by available episode number and stops at the season finale', () => {
+  const episodes = [{ episode_number: 4 }, { episode_number: 1 }, { episode_number: 2 }];
+  assert.equal(nextEpisodeNumber(episodes, 1), 2);
+  assert.equal(nextEpisodeNumber(episodes, 2), 4);
+  assert.equal(nextEpisodeNumber(episodes, 4), null);
+});
+test('playback completion accepts only the current trusted TV player message', () => {
+  const server = WATCH_SERVERS.find(server => server.id === 'vidlinkpro');
+  const frame = {};
+  const playing = { id: 1413, media_type: 'tv', watchSeason: 13, watchEpisode: 1 };
+  const event = { origin: 'https://vidlink.pro', source: frame, data: { type: 'PLAYER_EVENT', data: { event: 'ended', mediaType: 'tv', tmdbId: 1413, season: 13, episode: 1 } } };
+  assert.equal(isPlaybackEndedMessage(server, event, frame, playing), true);
+  assert.equal(isPlaybackEndedMessage(server, { ...event, origin: 'https://example.com' }, frame, playing), false);
+  assert.equal(isPlaybackEndedMessage(server, { ...event, source: {} }, frame, playing), false);
+  assert.equal(isPlaybackEndedMessage(server, { ...event, data: { ...event.data, data: { ...event.data.data, event: 'pause' } } }, frame, playing), false);
+  assert.equal(isPlaybackEndedMessage(server, { ...event, data: { ...event.data, data: { ...event.data.data, episode: 2 } } }, frame, playing), false);
+  assert.equal(isPlaybackEndedMessage(server, { ...event, data: null }, frame, playing), false);
+  assert.equal(isPlaybackEndedMessage(WATCH_SERVERS.find(server => server.id === 'videasy'), event, frame, playing), false);
+});
+test('playback completion guard rejects duplicate and stale-load events', () => {
+  const server = WATCH_SERVERS.find(server => server.id === 'vidfast');
+  const frame = {};
+  const playing = { id: 1413, media_type: 'tv', watchSeason: 13, watchEpisode: 1 };
+  const event = { origin: 'https://vidfast.vc', source: frame, data: { type: 'PLAYER_EVENT', data: { event: 'ended', mediaType: 'tv', tmdbId: 1413, season: 13, episode: 1 } } };
+  const guard = createPlaybackCompletionGuard();
+  const staleLoad = guard.beginLoad();
+  const currentLoad = guard.beginLoad();
+  assert.equal(guard.accept(staleLoad, server, event, frame, playing), false);
+  assert.equal(guard.accept(currentLoad, server, event, frame, playing), true);
+  assert.equal(guard.accept(currentLoad, server, event, frame, playing), false);
 });
 test('screen cleanup aborts once and disposes listeners/timers', () => {
   const scope = createScope(); let disposed = 0;

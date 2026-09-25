@@ -3,6 +3,10 @@ export const WATCH_SERVERS = [
     id: 'vidfast',
     name: 'Walter White',
     isNew: true,
+    playbackEvents: {
+      origin: 'https://vidfast.vc',
+      idFields: ['tmdbId']
+    },
     movie: id => `https://vidfast.vc/movie/${id}`,
     tv: (id, season, episode) =>
       `https://vidfast.vc/tv/${id}/${season}/${episode}`
@@ -59,6 +63,10 @@ export const WATCH_SERVERS = [
   {
     id: 'vidlinkpro',
     name: 'Tommy Shelby',
+    playbackEvents: {
+      origin: 'https://vidlink.pro',
+      idFields: ['tmdbId', 'mtmdbId']
+    },
     movie: id => `https://vidlink.pro/movie/${id}?autoplay=true&title=true`,
     tv: (id, season, episode) =>
       `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&title=true`
@@ -121,4 +129,30 @@ export function getWatchUrl(item, serverId) {
   const season = Math.max(1, Math.floor(Number(item.watchSeason) || 1));
   const episode = Math.max(1, Math.floor(Number(item.watchEpisode) || 1));
   return item.media_type === 'tv' ? server.tv(id, season, episode) : server.movie(id);
+}
+
+export function isPlaybackEndedMessage(server, event, iframeWindow, playing) {
+  const capability = server?.playbackEvents;
+  const data = event?.data?.data;
+  if (!capability || event?.origin !== capability.origin || event?.source !== iframeWindow) return false;
+  if (event.data?.type !== 'PLAYER_EVENT' || data?.event !== 'ended' || data.mediaType !== 'tv') return false;
+  if (Number(data.season) !== Number(playing?.watchSeason) || Number(data.episode) !== Number(playing?.watchEpisode)) return false;
+  const eventId = capability.idFields.map(field => Number(data[field])).find(Number.isSafeInteger);
+  return eventId === Number(playing?.id);
+}
+
+export function createPlaybackCompletionGuard() {
+  let currentLoad = 0;
+  let handled = false;
+  return {
+    beginLoad() {
+      handled = false;
+      return ++currentLoad;
+    },
+    accept(load, server, event, iframeWindow, playing) {
+      if (load !== currentLoad || handled || !isPlaybackEndedMessage(server, event, iframeWindow, playing)) return false;
+      handled = true;
+      return true;
+    }
+  };
 }
