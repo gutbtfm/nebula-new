@@ -12,7 +12,7 @@ The browser calls TMDB directly. `VITE_TMDB_API_KEY` in `.env.local` can overrid
 
 The `android/` project packages the same Vite application with Capacitor. Its application ID is `uk.btfm.nebula`, its display name is Nebula, and its launcher/splash artwork is generated from `assets/logo.svg`. The packaged app uses an HTTPS local origin, so profile and library data remain in the Android WebView's local storage and are separate from data saved in a desktop or mobile browser.
 
-Install Android Studio with its current Android SDK and JDK 17 or newer, then run:
+Install Android Studio with Android SDK 36 and JDK 21 or newer, then run:
 
 ```sh
 npm ci
