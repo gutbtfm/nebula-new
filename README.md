@@ -80,6 +80,10 @@ MovieIGuess keeps profile data, the active profile, My List entries, selected se
 | Hosting | Firebase Hosting |
 | Persistence | Browser `localStorage` |
 
+### Android
+
+Nebula also includes a Capacitor Android project under `android/`. With Android Studio, Android SDK 36, and JDK 17 or newer installed, use `npm run android:sync` to rebuild and copy the web app, then `npm run android:open` to launch the native project. See [the migration guide](docs/nebula-migration.md#android-app) for build, signing, storage, and device-testing notes.
+
 ## 🗂️ Project map
 
 ```text

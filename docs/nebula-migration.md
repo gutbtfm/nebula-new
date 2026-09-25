@@ -8,6 +8,24 @@ Use Node 22.12+ (Node 24 recommended), then `npm ci`, `npm run dev`. Vite serves
 
 The browser calls TMDB directly. `VITE_TMDB_API_KEY` in `.env.local` can override the existing public browser key. This is configuration, not secret storage: Vite includes it in the browser bundle. No backend, account service, or database is needed.
 
+## Android app
+
+The `android/` project packages the same Vite application with Capacitor. Its application ID is `uk.btfm.nebula`, its display name is Nebula, and its launcher/splash artwork is generated from `assets/logo.svg`. The packaged app uses an HTTPS local origin, so profile and library data remain in the Android WebView's local storage and are separate from data saved in a desktop or mobile browser.
+
+Install Android Studio with its current Android SDK and JDK 17 or newer, then run:
+
+```sh
+npm ci
+npm run android:sync
+npm run android:open
+```
+
+`android:sync` always builds the production web bundle before copying it into the native project. In Android Studio, select an emulator or connected device and run the `app` configuration. For a command-line debug APK, configure `ANDROID_HOME`/`local.properties` and run `android/gradlew assembleDebug` (`android\gradlew.bat assembleDebug` on Windows).
+
+The `Android debug APK` GitHub Actions workflow provides the reproducible build path when a local Android toolchain is unavailable. It runs on Android-related pushes to `main` or can be started manually from the Actions tab. A successful run uploads `nebula-debug-apk` for 14 days; download and unzip that artifact to obtain `app-debug.apk`. Debug APKs are for testing only and are not suitable for Play Store submission.
+
+Before a store release, increment `versionCode` and `versionName` in `android/app/build.gradle`, configure a private release signing key outside the repository, build an Android App Bundle, and complete the current Google Play privacy/content declarations. Do not commit `local.properties`, signing keys, APKs, or AABs. Embedded playback and downloads still depend on third-party HTTPS providers and must be tested on a physical device as well as an emulator.
+
 ## Modules and contracts
 
 - `app.js` owns the persistent shell and route lifecycle; `router.js` parses hash routes and owns per-screen cancellation/disposal.
@@ -37,4 +55,4 @@ The GitHub mirror must publish the Vite build rather than the unbuilt repository
 
 ## Verification checklist
 
-Run tests/build, then verify name-only profile creation; optional title preferences; editing, switching and deletion; saved favourites after reload; search typing and empty states; kids search and direct-link restrictions; movie and TV playback, episodes and server changes; Continue Watching; download empty/failure/cancellation; browser Back/Forward/refresh; keyboard dialog focus and Escape; phone/tablet/desktop layouts and reduced motion. External player availability depends on the provider; a rendered iframe is not evidence that playback succeeds.
+Run tests/build, then verify name-only profile creation; optional title preferences; editing, switching and deletion; saved favourites after reload; search typing and empty states; kids search and direct-link restrictions; movie and TV playback, episodes and server changes; Continue Watching; download empty/failure/cancellation; browser Back/Forward/refresh; keyboard dialog focus and Escape; phone/tablet/desktop layouts and reduced motion. On Android, additionally verify the system Back gesture, rotation, external links, full-screen playback, process restart persistence, and downloads on a physical device. External player availability depends on the provider; a rendered iframe is not evidence that playback succeeds.
