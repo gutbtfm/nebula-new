@@ -7,7 +7,7 @@
 > A fast, Netflix-style movie and series discovery interface powered by TMDB.
 
 <p align="center">
-	<a href="https://xtian69420.github.io/movieIguess/">Open MovieIGuess</a>
+	<a href="https://btfffmk.github.io/movieIguess/">Open MovieIGuess</a>
 	&nbsp;&middot;&nbsp;
 	<a href="#-what-you-can-do">Explore features</a>
 	&nbsp;&middot;&nbsp;
@@ -80,6 +80,10 @@ MovieIGuess keeps profile data, the active profile, My List entries, selected se
 | Hosting | Firebase Hosting |
 | Persistence | Browser `localStorage` |
 
+### Android
+
+Nebula also includes a Capacitor Android project under `android/`. With Android Studio, Android SDK 36, and JDK 21 or newer installed, use `npm run android:sync` to rebuild and copy the web app, then `npm run android:open` to launch the native project. See [the migration guide](docs/nebula-migration.md#android-app) for build, signing, storage, and device-testing notes.
+
 ## 🗂️ Project map
 
 ```text
@@ -113,5 +117,5 @@ firebase.json              Hosting configuration
 - Use the project only with content and services you are authorized to access.
 
 <p align="center">
-	<strong><a href="https://xtian69420.github.io/movieIguess/">Start browsing</a></strong>
+	<strong><a href="https://btfffmk.github.io/movieIguess/">Start browsing</a></strong>
 </p>

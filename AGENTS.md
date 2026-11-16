@@ -19,7 +19,7 @@ A static, no-build vanilla-JS frontend for discovering movies/series via TMDB. D
    - `src/new-ui/netflix-ui.js` (`<script type="module">` — only ES-module entry)
    - stylesheet `src/new-ui/netflix-ui.css`
 
-   `netflix-ui.js` imports from `./profile-store.js` (localStorage profile CRUD) and `./prewatch-page.js` (pre-watch screen, download modal, episode picker). All views render into `<div id="app">` via `innerHTML` template literals. There is no URL routing; view switching is internal (`switchContentView`). Cross-context channels: `localStorage`, `window.*` globals (incl. `MovieIGuessDownloadProvider`, `kofiWidgetOverlay`), and `contentWindow.postMessage` to the YouTube hero/hover iframe.
+   `netflix-ui.js` imports from `./profile-store.js` (localStorage profile CRUD) and `./prewatch-page.js` (pre-watch screen, download modal, episode picker). All views render into `<div id="app">` via `innerHTML` template literals. There is no URL routing; view switching is internal (`switchContentView`). Cross-context channels: `localStorage`, `window.*` globals (incl. `MovieIGuessDownloadProvider`), and `contentWindow.postMessage` to the YouTube hero/hover iframe.
 
 2. **LEGACY UI (backup, do not extend unless asked)** — `legacy-index.html` → `viewMovie.html` → `WatchMovie.html`; classic scripts in dependency order: `src/loading.js` → `src/home.js` / `src/view.js` / `src/watch.js`, plus `src/search.js` and `src/toast.js` on every page. Pages communicate via URL params:
    - `viewMovie.html?movieId=<tmdbId>&type=movie|tv`

@@ -1,20 +1,26 @@
+import { analyticsRoute } from '../src/new-ui/analytics-route.js';
+
+function country(request) {
+  const value = request.cf?.country;
+  return typeof value === 'string' && /^[A-Z]{2}$/.test(value) ? value : 'unknown';
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/__nebula-analytics' && request.method === 'POST') {
-      let event = 'page_view';
-      let route = '#/home';
+      let payload;
       try {
-        const payload = await request.json();
-        if (payload?.event === 'page_view') event = payload.event;
-        if (typeof payload?.route === 'string' && payload.route.startsWith('#/')) {
-          route = payload.route.slice(0, 200);
-        }
+        payload = await request.json();
       } catch {
-        // Keep a minimal, valid event if a browser closes during the request.
+        return new Response(null, { status: 400 });
       }
+      if (payload?.event !== 'page_view' || typeof payload.route !== 'string') {
+        return new Response(null, { status: 400 });
+      }
+      // Re-sanitize at the storage boundary, including requests from older clients.
       env.NEBULA_ANALYTICS.writeDataPoint({
-        blobs: [event, route, request.cf?.country || 'unknown', url.hostname],
+        blobs: ['page_view', analyticsRoute(payload.route), country(request), url.hostname],
         doubles: [1],
         indexes: [url.hostname],
       });
@@ -22,12 +28,11 @@ export default {
     }
 
     const response = await env.ASSETS.fetch(request);
-    // Record only broad traffic information for page visits. No IP addresses,
-    // query strings, profile names, cookies, or browsing history are logged.
+    // Only broad traffic information; never log the request or its headers/URL.
     if (request.headers.get('accept')?.includes('text/html')) {
       console.log(JSON.stringify({
         event: 'page_visit',
-        country: request.cf?.country || 'unknown',
+        country: country(request),
         status: response.status,
       }));
     }
