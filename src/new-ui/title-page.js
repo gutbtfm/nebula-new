@@ -34,7 +34,22 @@ export async function mountTitle(container, route, profile, scope) {
   const trailerButton = container.querySelector('[data-trailer]');
   trailerButton.disabled = !trailer;
   if (!trailer) trailerButton.textContent = 'Trailer unavailable';
-  trailerButton.onclick = () => dialog('Watch trailer', `<h2>${e(title(item))} — trailer</h2><iframe class="trailer-frame" title="${e(title(item))} trailer" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`, scope);
+  const soundButton = document.createElement('button');
+  soundButton.type = 'button';
+  soundButton.className = 'button glass';
+  soundButton.textContent = 'Start trailer muted';
+  let muted = false;
+  try { muted = localStorage.getItem('nebula.trailerMuted') === 'true'; } catch {}
+  soundButton.setAttribute('aria-pressed', String(muted));
+  soundButton.textContent = muted ? 'Start trailer muted: on' : 'Start trailer muted: off';
+  soundButton.onclick = () => {
+    muted = !muted;
+    soundButton.setAttribute('aria-pressed', String(muted));
+    soundButton.textContent = muted ? 'Start trailer muted: on' : 'Start trailer muted: off';
+    try { localStorage.setItem('nebula.trailerMuted', String(muted)); } catch {}
+  };
+  if (trailer) trailerButton.after(soundButton);
+  trailerButton.onclick = () => dialog('Watch trailer', `<h2>${e(title(item))} — trailer</h2><iframe class="trailer-frame" title="${e(title(item))} trailer" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&mute=${Number(muted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`, scope);
   const play = container.querySelector('[data-play]');
   const download = container.querySelector('[data-download]');
   download.onclick = () => openDownloads(item, season, episode, scope);
